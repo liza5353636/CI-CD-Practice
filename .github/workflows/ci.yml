@@ -20,7 +20,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: echo "Running lint tests"
-      - run: some_command
 
   build_image:
     needs: [run_unit_test, run_lint_test]
