@@ -10,29 +10,31 @@ jobs:
       - run: echo "Done"
 
   run_unit_test:
+    needs: build_app
     runs-on: ubuntu-latest
     steps:
-      - run: echo "Preparing test data"
       - run: echo "Running unit tests"
-      - run: echo "Cleaning up temporary data"
 
   run_lint_test:
+    needs: build_app
     runs-on: ubuntu-latest
     steps:
       - run: echo "Running lint tests"
 
   build_image:
+    needs: [run_unit_test, run_lint_test]
     runs-on: ubuntu-latest
     steps:
       - run: echo "Building image"
-      - run: echo "Tagging image"
 
   push_image:
+    needs: build_image
     runs-on: ubuntu-latest
     steps:
       - run: echo "Pushing image"
 
   deploy_staging:
+    needs: push_image
     runs-on: ubuntu-latest
     steps:
       - run: echo "Deploy staging server"
